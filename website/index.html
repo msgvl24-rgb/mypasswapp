@@ -1,239 +1,423 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MyPasswApp is an offline password and subscription organizer for Windows. Keep your account records stored locally on your computer.">
-  <title>MyPasswApp | Password & Subscription Organizer</title>
+
+  <meta name="description"
+        content="MyPasswApp is an offline password and subscription organizer for Windows. Keep your account records stored locally on your computer.">
+
+  <title>MyPasswApp | Password &amp; Subscription Organizer</title>
+
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Segoe UI, Arial, sans-serif; background: #f4f7fb; color: #1c2c40; line-height: 1.6; }
-    header { background: #071d38; color: white; padding: 18px 7%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
-    .brand { font-size: 25px; font-weight: 700; }
-    nav a { color: white; text-decoration: none; margin-left: 22px; }
-    .hero { background: linear-gradient(125deg,#08254b,#1264a3); color: white; text-align: center; padding: 90px 20px; }
-    .hero h1 { font-size: clamp(32px,5vw,54px); margin: 0 0 16px; }
-    .hero p { font-size: 19px; max-width: 740px; margin: 0 auto 28px; }
-    .btn { display: inline-block; background: #fff; color: #07518c; padding: 13px 27px; border-radius: 8px; font-weight: 700; text-decoration: none; margin: 6px; }
-    .btn.secondary { background: transparent; color: white; border: 1px solid white; }
-    section { max-width: 1080px; margin: auto; padding: 60px 22px; }
-    h2 { text-align: center; font-size: 30px; margin: 0 0 30px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 20px; }
-    .feature { background: white; border: 1px solid #e0e7f0; border-radius: 12px; padding: 25px; box-shadow: 0 5px 18px #132f4910; }
-    .feature h3 { color: #07518c; margin-top: 0; }
-    .center { text-align: center; }
-    .notice { background: #e8f2fb; padding: 24px; border-radius: 12px; }
-    footer { background: #071d38; color: #dce7f4; text-align: center; padding: 26px; }
-    footer a { color: white; }
-    @media(max-width:600px) { header { justify-content: center; } nav a { margin: 0 8px; } .hero { padding: 65px 18px; } }
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f7fb;
+      color: #1c2c40;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #071d38;
+      color: white;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 22px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #08254b, #1264a3);
+      color: white;
+      text-align: center;
+      padding: 90px 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      margin: 0 0 16px;
+    }
+
+    .hero p {
+      font-size: 19px;
+      max-width: 740px;
+      margin: 0 auto 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #fff;
+      color: #07518c;
+      padding: 13px 27px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      margin: 6px;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid white;
+    }
+
+    .btn.purchase {
+      background: #07518c;
+      color: white;
+    }
+
+    section {
+      max-width: 1080px;
+      margin: auto;
+      padding: 60px 22px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 30px;
+      margin: 0 0 30px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .feature {
+      background: white;
+      border: 1px solid #e0e7f0;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 5px 18px #132f4910;
+      min-width: 0;
+    }
+
+    .feature h3 {
+      color: #07518c;
+      margin-top: 0;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .gallery-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      cursor: zoom-in;
+      margin-bottom: 18px;
+    }
+
+    .gallery-image:hover {
+      opacity: 0.9;
+    }
+
+    .notice {
+      background: #e8f2fb;
+      padding: 24px;
+      border-radius: 12px;
+    }
+
+    .video-frame {
+      max-width: 850px;
+      margin: 30px auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .video-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    footer {
+      background: #071d38;
+      color: #dce7f4;
+      text-align: center;
+      padding: 26px;
+    }
+
+    footer a {
+      color: white;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+      }
+
+      nav a {
+        margin: 0 8px;
+      }
+
+      .hero {
+        padding: 65px 18px;
+      }
+    }
   </style>
 </head>
+
 <body>
+
+  <!-- HEADER -->
   <header>
     <div class="brand">MyPasswApp by GVL</div>
+
     <nav>
-  <a href="#features">Features</a>
-  <a href="#privacy">Privacy</a>
-  <a href="#purchase">Buy Now</a>
-</nav>
+      #featuresFeatures</a>
+      #privacyPrivacy</a>
+      #purchaseBuy Now</a>
+    </nav>
   </header>
 
   <main>
+
+    <!-- HERO -->
     <div class="hero">
       <h1>Your Passwords. Your Subscriptions. Organized.</h1>
-      <p>MyPasswApp is a Windows desktop organizer for passwords, account information and subscriptions, with your saved records kept locally on your computer.</p>
-      <a class="btn" href="../store/">Buy MyPasswApp</a>
-<a class="btn secondary" href="#features">Explore Features</a>
+
+      <p>
+        MyPasswApp is a Windows desktop organizer for passwords,
+        account information and subscriptions, with your saved
+        records kept locally on your computer.
+      </p>
+
+      ../store/Buy MyPasswApp</a>
+      #featuresExplore Features</a>
     </div>
 
+    <!-- FEATURES -->
     <section id="features">
       <h2>Organize Your Digital Life</h2>
+
       <div class="grid">
-        <div class="feature"><h3>Password Organizer</h3><p>Keep usernames, passwords and account details organized in one desktop application.</p></div>
-        <div class="feature"><h3>Subscription Tracking</h3><p>Organize subscription information alongside your digital account records.</p></div>
-        <div class="feature"><h3>Local Data Storage</h3><p>Your saved database records remain on your own Windows computer, not in a MyPasswApp cloud database.</p></div>
-        <div class="feature"><h3>One-Time Purchase</h3><p>No recurring subscription is required to continue using your purchased version.</p></div>
-      </div>
-    </section>
-    <!-- MYPASSWAPP SCREENSHOT GALLERY -->
-<section id="gallery">
-
-    <h2>Explore MyPasswApp</h2>
-
-    <p class="center">
-        Discover the features, customization options,
-        and tools available in MyPasswApp.
-    </p>
-
-    <div class="grid">
-
-       <div class="feature">
-
-    <a href="../main_form_with_Settings_Menu.png"
-       target="_blank"
-       rel="noopener noreferrer">
-
-        <img src="../main_form_with_Settings_Menu.png"
-             alt="MyPasswApp main dashboard"
-             style="width:100%; border-radius:8px; cursor:zoom-in;">
-
-    </a>
-
-    <h3>Main Dashboard</h3>
-
-    <p>Organize your records and access
-       customization settings.</p>
-
-</div>
-
-       <div class="feature">
-
-    <a href="../form_customize_shortcuts.png"
-       target="_blank"
-       rel="noopener noreferrer">
-
-        <img src="../form_customize_shortcuts.png"
-             alt="Customize MyPasswApp shortcuts"
-             style="width:100%; border-radius:8px; cursor:zoom-in;">
-
-    </a>
-
-    <h3>Customizable Shortcuts</h3>
-
-    <p>Personalize categories, navigation
-       shortcuts, and menu options.</p>
-
-</div>
-
-       <div class="feature">
-
-    <a href="../menu_Settings.png"
-       target="_blank"
-       rel="noopener noreferrer">
-
-        <img src="../menu_Settings.png"
-             alt="MyPasswApp advanced settings"
-             style="width:100%; border-radius:8px; cursor:zoom-in;">
-
-    </a>
-
-    <h3>Advanced Settings</h3>
-
-    <p>Configure preferences, backups,
-       and application behavior.</p>
-
-</div>
-
-       <div class="feature">
-
-    <a href="../Microsoft_Apps_custom_Buttons.png"
-       target="_blank"
-       rel="noopener noreferrer">
-
-        <img src="../Microsoft_Apps_custom_Buttons.png"
-             alt="Microsoft applications and custom buttons"
-             style="width:100%; border-radius:8px; cursor:zoom-in;">
-
-    </a>
-
-    <h3>Microsoft Apps &amp; Custom Buttons</h3>
-
-    <p>Quickly access Microsoft applications
-       and customize action buttons.</p>
-
-</div>
 
         <div class="feature">
+          <h3>Password Organizer</h3>
+          <p>
+            Keep usernames, passwords and account details
+            organized in one desktop application.
+          </p>
+        </div>
 
-    <a href="../Form_Select_Language.png"
-       target="_blank"
-       rel="noopener noreferrer">
+        <div class="feature">
+          <h3>Subscription Tracking</h3>
+          <p>
+            Organize subscription information alongside
+            your digital account records.
+          </p>
+        </div>
 
-        <img src="../Form_Select_Language.png"
-             alt="MyPasswApp language selection"
-             style="width:100%; border-radius:8px; cursor:zoom-in;">
+        <div class="feature">
+          <h3>Local Data Storage</h3>
+          <p>
+            Your saved database records remain on your own
+            Windows computer, not in a MyPasswApp cloud database.
+          </p>
+        </div>
 
-    </a>
+        <div class="feature">
+          <h3>One-Time Purchase</h3>
+          <p>
+            No recurring subscription is required to continue
+            using your purchased version.
+          </p>
+        </div>
 
-    <h3>Language Selection</h3>
+      </div>
+    </section>
 
-    <p>Choose your preferred interface language.</p>
+    <!-- SCREENSHOT GALLERY -->
+    <section id="gallery">
 
-</div>
+      <h2>Explore MyPasswApp</h2>
 
-       <div class="feature">
+      <p class="center">
+        Discover the features, customization options,
+        and tools available in MyPasswApp.
+      </p>
 
-    <a href="../Form_Recset_Colors.png"
-       target="_blank"
-       rel="noopener noreferrer">
+      <div class="grid">
 
-        <img src="../Form_Recset_Colors.png"
-             alt="MyPasswApp color customization"
-             style="width:100%; border-radius:8px; cursor:zoom-in;">
+        <!-- MAIN DASHBOARD -->
+        <div class="feature">
+          ../main_form_with_Settings_Menu.png
+            ../main_form_with_Settings_Menu.png
+          </a>
 
-    </a>
+          <h3>Main Dashboard</h3>
+          <p>
+            Organize your records and access
+            customization settings.
+          </p>
+        </div>
 
-    <h3>Color Customization</h3>
+        <!-- CUSTOMIZABLE SHORTCUTS -->
+        <div class="feature">
+          ../form_customize_shortcuts.png
+            ../form_customize_shortcuts.png
+          </a>
 
-    <p>Customize or reset application colors.</p>
+          <h3>Customizable Shortcuts</h3>
+          <p>
+            Personalize categories, navigation
+            shortcuts, and menu options.
+          </p>
+        </div>
 
-</div>
+        <!-- ADVANCED SETTINGS -->
+        <div class="feature">
+          ../menu_Settings.png
+            ../menu_Settings.png
+          </a>
 
-    </div>
+          <h3>Advanced Settings</h3>
+          <p>
+            Configure preferences, backups,
+            and application behavior.
+          </p>
+        </div>
 
-</section>
-<!-- END MYPASSWAPP SCREENSHOT GALLERY -->
-<!-- MYPASSWAPP VIDEO DEMONSTRATION -->
-<section id="video">
-    <h2>See MyPasswApp in Action</h2>
+        <!-- MICROSOFT APPS -->
+        <div class="feature">
+          ../Microsoft_Apps_custom_Buttons.png
+            ../Microsoft_Apps_custom_Buttons.png
+          </a>
 
-    <p class="center">
+          <h3>Microsoft Apps &amp; Custom Buttons</h3>
+          <p>
+            Quickly access Microsoft applications
+            and customize action buttons.
+          </p>
+        </div>
+
+        <!-- LANGUAGE SELECTION -->
+        <div class="feature">
+          ../Form_Select_Language.png
+            ../Form_Select_Language.png
+          </a>
+
+          <h3>Language Selection</h3>
+          <p>
+            Choose your preferred interface language.
+          </p>
+        </div>
+
+        <!-- COLOR CUSTOMIZATION -->
+        <div class="feature">
+          ../Form_Recset_Colors.png
+            ../Form_Recset_Colors.png
+          </a>
+
+          <h3>Color Customization</h3>
+          <p>
+            Customize or reset application colors.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIDEO DEMONSTRATION -->
+    <section id="video">
+      <h2>See MyPasswApp in Action</h2>
+
+      <p class="center">
         Watch our video demonstration and discover
         how MyPasswApp helps organize passwords,
         accounts, and subscriptions.
-    </p>
+      </p>
 
-    <div style="
-        max-width: 850px;
-        margin: 30px auto;
-        aspect-ratio: 16 / 9;
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-    ">
-
+      <div class="video-frame">
         <iframe
-            width="100%"
-            height="100%"
-            src="https://www.youtube.com/embed/7PIQgjT4eew"
-            title="MyPasswApp Video Demonstration"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
+          src="https://www.youtube.com/embed/7PIQgjT4eew"
+          title="MyPasswApp Video Demonstration"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
         </iframe>
+      </div>
 
-    </div>
-</section>
-<!-- END VIDEO DEMONSTRATION -->
+      <p class="center">
+        <a href="https://www.youtube.com/watch?v=7PIQgjT4eew"
+           target="_blank"
+           rel="noopener noreferrer">
+          Watch on YouTube
+        </a>
+      </p>
+    </section>
+
+    <!-- PRIVACY -->
     <section id="privacy">
       <h2>Your Data Stays With You</h2>
+
       <div class="notice">
-        MyPasswApp is designed for local use. Normal use of your local database does not require an internet connection. Internet access is required to obtain the installer through the secure download service.
+        MyPasswApp is designed for local use.
+        Normal use of your local database does not require
+        an internet connection. Internet access is required
+        to obtain the installer through the secure download service.
       </div>
     </section>
 
+    <!-- PURCHASE -->
     <section id="purchase" class="center">
       <h2>Get MyPasswApp for Windows</h2>
-      <p>One-time purchase. Digital delivery through the secure MyPasswApp download process.</p>
-      <a class="btn" href="../store/">Buy Now on Etsy</a>
-      <p><small>Requires a compatible Microsoft Access and Excel environment. Please review the complete system requirements before purchasing.</small></p>
+
+      <p>
+        One-time purchase. Digital delivery through
+        the secure MyPasswApp download process.
+      </p>
+
+      ../store/
+        Buy Now on Etsy
+      </a>
+
+      <p>
+        <small>
+          Requires a compatible Microsoft Access and Excel environment.
+          Please review the complete system requirements before purchasing.
+        </small>
+      </p>
     </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer>
     <p>MyPasswApp by GVL</p>
-    <p>Windows Password & Subscription Organizer</p>
+    <p>Windows Password &amp; Subscription Organizer</p>
   </footer>
+
 </body>
 </html>
