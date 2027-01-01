@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MyPasswApp is an offline password and subscription organizer for Windows. Keep your account records stored locally on your computer.">
+  <title>MyPasswApp | Password & Subscription Organizer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Segoe UI, Arial, sans-serif; background: #f4f7fb; color: #1c2c40; line-height: 1.6; }
+    header { background: #071d38; color: white; padding: 18px 7%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+    .brand { font-size: 25px; font-weight: 700; }
+    nav a { color: white; text-decoration: none; margin-left: 22px; }
+    .hero { background: linear-gradient(125deg,#08254b,#1264a3); color: white; text-align: center; padding: 90px 20px; }
+    .hero h1 { font-size: clamp(32px,5vw,54px); margin: 0 0 16px; }
+    .hero p { font-size: 19px; max-width: 740px; margin: 0 auto 28px; }
+    .btn { display: inline-block; background: #fff; color: #07518c; padding: 13px 27px; border-radius: 8px; font-weight: 700; text-decoration: none; margin: 6px; }
+    .btn.secondary { background: transparent; color: white; border: 1px solid white; }
+    section { max-width: 1080px; margin: auto; padding: 60px 22px; }
+    h2 { text-align: center; font-size: 30px; margin: 0 0 30px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 20px; }
+    .feature { background: white; border: 1px solid #e0e7f0; border-radius: 12px; padding: 25px; box-shadow: 0 5px 18px #132f4910; }
+    .feature h3 { color: #07518c; margin-top: 0; }
+    .center { text-align: center; }
+    .notice { background: #e8f2fb; padding: 24px; border-radius: 12px; }
+    footer { background: #071d38; color: #dce7f4; text-align: center; padding: 26px; }
+    footer a { color: white; }
+    @media(max-width:600px) { header { justify-content: center; } nav a { margin: 0 8px; } .hero { padding: 65px 18px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">MyPasswApp by GVL</div>
+    <nav>
+  <a href="#features">Features</a>
+  <a href="#privacy">Privacy</a>
+  <a href="#purchase">Buy Now</a>
+</nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Your Passwords. Your Subscriptions. Organized.</h1>
+      <p>MyPasswApp is a Windows desktop organizer for passwords, account information and subscriptions, with your saved records kept locally on your computer.</p>
+      <a class="btn" href="../store/">Buy MyPasswApp</a>
+<a class="btn secondary" href="#features">Explore Features</a>
+    </div>
+
+    <section id="features">
+      <h2>Organize Your Digital Life</h2>
+      <div class="grid">
+        <div class="feature"><h3>Password Organizer</h3><p>Keep usernames, passwords and account details organized in one desktop application.</p></div>
+        <div class="feature"><h3>Subscription Tracking</h3><p>Organize subscription information alongside your digital account records.</p></div>
+        <div class="feature"><h3>Local Data Storage</h3><p>Your saved database records remain on your own Windows computer, not in a MyPasswApp cloud database.</p></div>
+        <div class="feature"><h3>One-Time Purchase</h3><p>No recurring subscription is required to continue using your purchased version.</p></div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2>Your Data Stays With You</h2>
+      <div class="notice">
+        MyPasswApp is designed for local use. Normal use of your local database does not require an internet connection. Internet access is required to obtain the installer through the secure download service.
+      </div>
+    </section>
+
+    <section id="purchase" class="center">
+      <h2>Get MyPasswApp for Windows</h2>
+      <p>One-time purchase. Digital delivery through the secure MyPasswApp download process.</p>
+      <a class="btn" href="../store/">Buy Now on Etsy</a>
+      <p><small>Requires a compatible Microsoft Access and Excel environment. Please review the complete system requirements before purchasing.</small></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>MyPasswApp by GVL</p>
+    <p>Windows Password & Subscription Organizer</p>
+  </footer>
+</body>
+</html>
